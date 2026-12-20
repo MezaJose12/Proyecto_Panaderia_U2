@@ -17,6 +17,7 @@ import BottomNav from "./components/BottomNav";
 import bakery from "./data/bakery";
 import categories from "./data/categories";
 import customer from "./data/customer";
+import initialNotifications from "./data/initialNotifications";
 import paymentOptions from "./data/paymentOptions";
 import productItems from "./data/productItems";
 import styles from "./App.module.css";
@@ -32,10 +33,6 @@ const initialOrders = [
     id: 1018, date: "03/11/2026", time: "08:10", status: "retirado", paymentId: "efectivo", paymentConfirmed: true,
     items: [{ productItemId: 2, quantity: 10 }, { productItemId: 17, quantity: 1 }],
   },
-];
-
-const initialNotifications = [
-  { id: 1, title: "Pedido retirado", message: "Pedido #1021 · ¡gracias por tu compra!", time: "10/11", orderId: 1021, isRead: true },
 ];
 
 const initialMessages = [
