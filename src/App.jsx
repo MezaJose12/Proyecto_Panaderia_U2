@@ -14,29 +14,11 @@ import NotificationList from "./components/NotificationList";
 import Chat from "./components/Chat";
 import BottomNav from "./components/BottomNav";
 import productItems from "./data/productItems";
+import bakery from "./data/bakery";
+import categories from "./data/categories";
+import paymentOptions from "./data/paymentOptions";
 import formatPrice from "./formatPrice";
 import styles from "./App.module.css";
-
-/* ---------------- Datos ---------------- */
-
-const categories = [
-  { id: "pan", name: "Pan", imagePath: "./images/cat-pan.png" },
-  { id: "snacks", name: "Snacks", imagePath: "./images/cat-snacks.png" },
-  { id: "bebidas", name: "Bebidas", imagePath: "./images/cat-bebidas.png" },
-  { id: "extras", name: "Extras", imagePath: "./images/cat-extras.png" },
-];
-
-const paymentOptions = [
-  { id: "efectivo", name: "Efectivo", description: "Pagas al retirar en la panadería." },
-  { id: "transferencia", name: "Transferencia (Pichincha)", description: "La panadería confirma tu pago; no tienes que esperar." },
-];
-
-const bankAccount = {
-  bank: "Banco Pichincha",
-  type: "Cuenta de ahorros",
-  number: "[NÚMERO DE CUENTA]",
-  holder: "Panadería El Sabor del Valle",
-};
 
 const initialOrders = [
   {
@@ -322,7 +304,7 @@ const App = () => {
             options={paymentOptions}
             selectedId={paymentId}
             onSelect={setPaymentId}
-            bankAccount={bankAccount}
+            bankAccount={bakery.bankAccount}
             itemCount={cartCount}
             total={cartTotal}
             onConfirm={confirmOrder}
