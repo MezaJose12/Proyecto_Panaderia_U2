@@ -270,6 +270,7 @@ const App = () => {
               productCount: productItems.filter((item) => item.categoryId === category.id).length,
             }))}
             search={search}
+            resultCount={searchResults.length}
             onSearch={setSearch}
             onSelectCategory={(id) => { setSelectedCategoryId(id); setScreen("productos"); }}
           >

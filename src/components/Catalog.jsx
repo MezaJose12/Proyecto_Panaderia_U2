@@ -1,4 +1,6 @@
+import { useId } from "react";
 import Icon from "./Icon";
+import ScreenReaderText from "./ScreenReaderText";
 import styles from "./Catalog.module.css";
 
 // "Nuevo pedido": buscador + categorías.
@@ -20,6 +22,12 @@ const Catalog = ({ categories, search, onSearch, onSelectCategory, children }) =
                     onChange={(e) => onSearch(e.target.value)}
                 />
             </div>
+
+            <ScreenReaderText>
+                <span role="status">
+                    {isSearching && `${resultCount} ${resultCount === 1 ? "resultado" : "resultados"}`}
+                </span>
+            </ScreenReaderText>
 
             {isSearching ? children : (
                 <>
