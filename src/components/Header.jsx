@@ -4,8 +4,8 @@ import styles from "./Header.module.css";
 // Barra roja de arriba. Si recibe onBack, agrega debajo la fila "← título".
 const Header = ({ userName, onLogout, title, onBack }) => {
     return (
-        <>
-            <header className={styles.header}>
+        <header className={styles.wrapper}>
+            <div className={styles.header}>
                 <div className={styles.logo}>
                     <img src="./images/logo.png" alt="" />
                 </div>
@@ -16,7 +16,7 @@ const Header = ({ userName, onLogout, title, onBack }) => {
                 <button type="button" className={styles.iconButton} onClick={onLogout} aria-label="Cerrar sesión">
                     <Icon name="logout" size={22} />
                 </button>
-            </header>
+            </div>
 
             {onBack && (
                 <div className={styles.subHeader}>
@@ -26,7 +26,7 @@ const Header = ({ userName, onLogout, title, onBack }) => {
                     <h2 className={styles.screenTitle}>{title}</h2>
                 </div>
             )}
-        </>
+        </header>
     );
 };
 

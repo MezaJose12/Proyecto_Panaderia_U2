@@ -12,13 +12,17 @@ import OrderItem from "./components/OrderItem";
 import OrderDetail from "./components/OrderDetail";
 import NotificationList from "./components/NotificationList";
 import Chat from "./components/Chat";
-import BottomNav from "./components/BottomNav";
 import CartBar from "./components/CartBar";
-import productItems from "./data/productItems";
+import BottomNav from "./components/BottomNav";
 import bakery from "./data/bakery";
 import categories from "./data/categories";
+import customer from "./data/customer";
+import initialNotifications from "./data/initialNotifications";
 import paymentOptions from "./data/paymentOptions";
+import productItems from "./data/productItems";
 import styles from "./App.module.css";
+
+/* ---------------- Datos ---------------- */
 
 const initialOrders = [
   {
@@ -29,10 +33,6 @@ const initialOrders = [
     id: 1018, date: "03/11/2026", time: "08:10", status: "retirado", paymentId: "efectivo", paymentConfirmed: true,
     items: [{ productItemId: 2, quantity: 10 }, { productItemId: 17, quantity: 1 }],
   },
-];
-
-const initialNotifications = [
-  { id: 1, title: "Pedido retirado", message: "Pedido #1021 · ¡gracias por tu compra!", time: "10/11", orderId: 1021, isRead: true },
 ];
 
 const initialMessages = [
@@ -134,6 +134,20 @@ const App = () => {
   const cartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
   const cartTotal = getTotal(cartItems);
 
+  // El título de la pestaña dice cuántos productos lleva el pedido.
+  useEffect(() => {
+    document.title = cartCount > 0 ? `El Sabor del Valle · ${cartCount} en tu pedido` : bakery.name;
+  }, [cartCount]);
+
+  // El pedido sin confirmar sigue ahí al recargar la página.
+  useEffect(() => {
+    try {
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    } catch {
+      // Sin localStorage (modo privado) la app funciona igual, solo no recuerda el carrito.
+    }
+  }, [cart]);
+
   const confirmOrder = () => {
     const newOrder = {
       id: Math.max(...orders.map((order) => order.id)) + 1,
@@ -220,14 +234,15 @@ const App = () => {
 
   if (!userName) {
     return (
-      <div className={styles.app}>
+      <main className={styles.app}>
         <LoginForm
+          initialUser={customer.email}
           onLogin={(user) => { setUserName(user); goToTab("pedidos"); }}
           onForgotPassword={() => setToast("Te enviamos un código a tu correo")}
           onRegister={() => setToast("El registro aún no está disponible")}
         />
-        {toast && <div className={styles.toast} role="status">{toast}</div>}
-      </div>
+        <div role="status">{toast && <p className={styles.toast}>{toast}</p>}</div>
+      </main>
     );
   }
 
@@ -248,7 +263,7 @@ const App = () => {
 
   return (
     <div className={styles.app}>
-      <Header userName="Juan Pozo" onLogout={() => setUserName(null)} title={back?.title} onBack={back?.onBack} />
+      <Header userName={customer.name} onLogout={() => setUserName(null)} title={back?.title} onBack={back?.onBack} />
 
       <main className={styles.content}>
         {/* Pestaña Pedidos (inicio) */}
@@ -368,13 +383,13 @@ const App = () => {
         onSelect={goToTab}
         items={[
           { id: "mas", label: "Más vendido", icon: "star" },
-          { id: "pedidos", label: "Pedidos", icon: "bag", count: activeOrders.length },
-          { id: "notificaciones", label: "Notificaciones", icon: "bell", count: unreadCount },
+          { id: "pedidos", label: "Pedidos", icon: "bag", count: activeOrders.length, countLabel: "en curso" },
+          { id: "notificaciones", label: "Notificaciones", icon: "bell", count: unreadCount, countLabel: "sin leer" },
           { id: "mensajes", label: "Mensajes", icon: "message" },
         ]}
       />
 
-      {toast && <div className={styles.toast} role="status">{toast}</div>}
+      <div role="status">{toast && <p className={styles.toast}>{toast}</p>}</div>
     </div>
   );
 };

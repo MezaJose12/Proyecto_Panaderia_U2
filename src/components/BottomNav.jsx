@@ -1,7 +1,8 @@
 import Icon from "./Icon";
+import ScreenReaderText from "./ScreenReaderText";
 import styles from "./BottomNav.module.css";
 
-// items: [{ id, label, icon, count }]
+// items: [{ id, label, icon, count, countLabel }]
 const BottomNav = ({ items, activeId, onSelect }) => {
     return (
         <nav className={styles.nav} aria-label="Navegación principal">
@@ -18,7 +19,12 @@ const BottomNav = ({ items, activeId, onSelect }) => {
                             >
                                 <span className={styles.pill}><Icon name={item.icon} /></span>
                                 <span className={styles.label}>{item.label}</span>
-                                {item.count > 0 && <span className={styles.badge}>{item.count}</span>}
+                                {item.count > 0 && (
+                                    <span className={styles.badge}>
+                                        {item.count}
+                                        <ScreenReaderText> {item.countLabel}</ScreenReaderText>
+                                    </span>
+                                )}
                             </button>
                         </li>
                     );

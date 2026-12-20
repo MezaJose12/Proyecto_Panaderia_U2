@@ -1,3 +1,7 @@
+.wrapper {
+  flex-shrink: 0;
+}
+
 /* ---- Barra roja ---- */
 .header {
   display: flex;
