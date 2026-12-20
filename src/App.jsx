@@ -13,11 +13,11 @@ import OrderDetail from "./components/OrderDetail";
 import NotificationList from "./components/NotificationList";
 import Chat from "./components/Chat";
 import BottomNav from "./components/BottomNav";
+import CartBar from "./components/CartBar";
 import productItems from "./data/productItems";
 import bakery from "./data/bakery";
 import categories from "./data/categories";
 import paymentOptions from "./data/paymentOptions";
-import formatPrice from "./formatPrice";
 import styles from "./App.module.css";
 
 const initialOrders = [
@@ -344,14 +344,7 @@ const App = () => {
       </main>
 
       {/* Barra "Ver pedido" mientras eliges productos */}
-      {isShopping && cartCount > 0 && (
-        <div className={styles.cartBar}>
-          <button type="button" className={styles.cartButton} onClick={openCart}>
-            <span>Ver pedido · {cartCount} {cartCount === 1 ? "producto" : "productos"}</span>
-            <span>{formatPrice(cartTotal)}</span>
-          </button>
-        </div>
-      )}
+      {isShopping && <CartBar itemCount={cartCount} total={cartTotal} onOpenCart={openCart} />}
 
       <BottomNav
         activeId={screen ? "pedidos" : tab}
