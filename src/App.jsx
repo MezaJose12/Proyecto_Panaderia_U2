@@ -69,6 +69,22 @@ const pad = (n) => String(n).padStart(2, "0");
 const nowTime = () => `${pad(new Date().getHours())}:${pad(new Date().getMinutes())}`;
 const today = () => `${pad(new Date().getDate())}/${pad(new Date().getMonth() + 1)}/${new Date().getFullYear()}`;
 
+const CART_KEY = "sabor-del-valle-carrito";
+
+// Lee el carrito guardado. Descarta lo que ya no exista en el catálogo o supere el stock.
+const readSavedCart = () => {
+  try {
+    const saved = JSON.parse(localStorage.getItem(CART_KEY)) ?? {};
+    return Object.fromEntries(
+      productItems
+        .map((item) => [item.id, Math.min(saved[item.id], item.stock)])
+        .filter(([, quantity]) => Number.isInteger(quantity) && quantity > 0),
+    );
+  } catch {
+    return {};
+  }
+};
+
 /* ---------------- App ---------------- */
 
 const App = () => {
@@ -84,7 +100,7 @@ const App = () => {
 
   // Datos que cambian
   const [stock, setStock] = useState(Object.fromEntries(productItems.map((item) => [item.id, item.stock])));
-  const [cart, setCart] = useState({}); // { productItemId: cantidad }
+  const [cart, setCart] = useState(readSavedCart); // { productItemId: cantidad }
   const [orders, setOrders] = useState(initialOrders);
   const [notifications, setNotifications] = useState(initialNotifications);
   const [messages, setMessages] = useState(initialMessages);
