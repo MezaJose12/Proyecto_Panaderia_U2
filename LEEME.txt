@@ -1,0 +1,11 @@
+Archivos de la app del cliente con estilos (React + Vite + CSS Modules)
+
+Copia estas carpetas/archivos dentro de tu proyecto Vite, reemplazando los que tengan el mismo nombre:
+
+  src/                  App.jsx, App.module.css, main.jsx, formatPrice.js, index.css (variables en :root)
+  src/components/       16 componentes: cada Componente.jsx con su Componente.module.css
+  public/images/        logo y fotos de productos
+  index.html            carga las fuentes Roboto y Pacifico desde Google Fonts
+
+Luego:  npm install   y   npm run dev
+No necesitas instalar nada extra: CSS Modules ya viene con Vite.

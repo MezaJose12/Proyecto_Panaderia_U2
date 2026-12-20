@@ -1,0 +1,36 @@
+.cart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+}
+
+.total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) 0;
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+}
+
+.amount {
+  font-size: var(--text-2xl);
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-10) 0;
+}
+
+.emptyText {
+  font-size: var(--text-base);
+  color: var(--color-text-muted);
+}

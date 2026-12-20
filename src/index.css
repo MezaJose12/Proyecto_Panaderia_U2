@@ -1,0 +1,184 @@
+/* =========================================================
+   Variables globales (design tokens)
+   Cualquier Componente.module.css puede usarlas con var(--nombre)
+   ========================================================= */
+:root {
+  /* ---- Colores de marca ---- */
+  --color-primary: #8e1b1b;
+  --color-primary-dark: #6e1414;
+  --color-primary-soft: #f1d5d5;   /* fondo de la pestaña activa */
+  --color-primary-tint: #fbf3f1;   /* fondo de seleccionado / no leído */
+  --color-on-primary: #ffffff;
+  --color-on-primary-muted: #f6dcdc;
+
+  /* ---- Superficies ---- */
+  --color-page: #efe9e5;           /* fondo fuera de la app */
+  --color-surface: #ffffff;
+  --color-surface-alt: #fbf7f5;    /* barra inferior, tarjetas de categoría */
+  --color-surface-muted: #f4efec;  /* buscador */
+  --color-surface-warm: #faf1ee;   /* banner de bienvenida */
+  --color-stepper: #f4eae6;
+  --color-bubble: #f1eeec;
+
+  /* ---- Texto ---- */
+  --color-text: #1f1a17;
+  --color-text-secondary: #3d3633;
+  --color-text-muted: #5f5a57;
+
+  /* ---- Bordes ---- */
+  --color-border: #e7e1dd;
+  --color-border-strong: #cfc7c2;
+  --color-divider: #efeae6;
+
+  /* ---- Estados y avisos ---- */
+  --color-danger: #991b1b;
+  --color-badge: #b91c1c;
+  --color-warning-text: #9a3412;
+  --color-success-bg: #dcfce7;
+  --color-success-text: #14532d;
+  --color-toast: #2a2320;
+  --color-focus: #c2410c;
+
+  /* ---- Estados del pedido (chip) ---- */
+  --status-recibido-bg: #dbeafe;
+  --status-recibido-text: #1e3a8a;
+  --status-preparando-bg: #fef3c7;
+  --status-preparando-text: #78350f;
+  --status-listo-bg: #dcfce7;
+  --status-listo-text: #14532d;
+  --status-retirado-bg: #e7e5e4;
+  --status-retirado-text: #292524;
+  --status-cancelado-bg: #fee2e2;
+  --status-cancelado-text: #7f1d1d;
+
+  /* ---- Tipografía ---- */
+  --font-family: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-brand: "Pacifico", cursive;
+  --text-xs: 0.75rem;     /* 12px */
+  --text-sm: 0.8125rem;   /* 13px */
+  --text-md: 0.875rem;    /* 14px */
+  --text-base: 0.9375rem; /* 15px */
+  --text-lg: 1rem;        /* 16px */
+  --text-xl: 1.0625rem;   /* 17px */
+  --text-2xl: 1.25rem;    /* 20px */
+  --text-3xl: 1.375rem;   /* 22px */
+  --text-brand: 2.375rem; /* 38px */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --line-height: 1.35;
+
+  /* ---- Espaciado (múltiplos de 4) ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* ---- Bordes redondeados ---- */
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --radius-xl: 16px;
+  --radius-pill: 999px;
+
+  /* ---- Medidas fijas de la app ---- */
+  --app-max-width: 430px;
+  --header-height: 64px;
+  --subheader-height: 52px;
+  --nav-height: 72px;
+  --touch-target: 44px;
+  --button-height: 52px;
+  --button-height-md: 44px;
+  --button-height-sm: 40px;
+
+  /* ---- Sombras y bordes ---- */
+  --border: 1px solid var(--color-border);
+  --shadow-app: 0 0 24px rgba(31, 26, 23, 0.12);
+  --shadow-toast: 0 6px 20px rgba(0, 0, 0, 0.25);
+  --focus-ring: 3px solid var(--color-focus);
+
+  /* ---- Movimiento ---- */
+  --transition-fast: 120ms ease-out;
+}
+
+/* =========================================================
+   Base
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--color-page);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  font-size: var(--text-md);
+  line-height: var(--line-height);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ol,
+ul,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
+}
+
+ol,
+ul {
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
+}
