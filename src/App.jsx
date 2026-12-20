@@ -383,8 +383,8 @@ const App = () => {
         onSelect={goToTab}
         items={[
           { id: "mas", label: "Más vendido", icon: "star" },
-          { id: "pedidos", label: "Pedidos", icon: "bag", count: activeOrders.length },
-          { id: "notificaciones", label: "Notificaciones", icon: "bell", count: unreadCount },
+          { id: "pedidos", label: "Pedidos", icon: "bag", count: activeOrders.length, countLabel: "en curso" },
+          { id: "notificaciones", label: "Notificaciones", icon: "bell", count: unreadCount, countLabel: "sin leer" },
           { id: "mensajes", label: "Mensajes", icon: "message" },
         ]}
       />
