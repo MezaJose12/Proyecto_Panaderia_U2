@@ -5,19 +5,40 @@
   background: var(--color-surface);
 }
 
-.open {
+.body {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 6px;
-  width: 100%;
   padding: 14px 14px var(--space-2);
-  border: 0;
-  background: transparent;
-  text-align: left;
 }
 
-.open:hover {
+.body:hover {
   background: var(--color-surface-alt);
+}
+
+/* El botón es el título, pero su ::after cubre la tarjeta: se puede tocar en cualquier parte */
+.open {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-weight: inherit;
+}
+
+.open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.open:focus-visible {
+  outline: none;
+}
+
+.open:focus-visible::after {
+  border-radius: var(--radius-lg);
+  outline: var(--focus-ring);
+  outline-offset: -3px;
 }
 
 .top {

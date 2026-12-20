@@ -1,8 +1,11 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import Icon from "./Icon";
+import ScreenReaderText from "./ScreenReaderText";
 import styles from "./Chat.module.css";
 
-const Chat = ({ messages, onSend }) => {
+const Chat = ({ title, messages, onSend }) => {
+    const titleId = useId();
+    const inputId = useId();
     const [text, setText] = useState("");
 
     const handleSubmit = (event) => {
@@ -13,17 +16,17 @@ const Chat = ({ messages, onSend }) => {
     };
 
     return (
-        <section className={styles.chat} aria-labelledby="chat-title">
+        <section className={styles.chat} aria-labelledby={titleId}>
             <header className={styles.header}>
-                <h2 id="chat-title" className={styles.title}>Panadería El Sabor del Valle</h2>
+                <h2 id={titleId} className={styles.title}>{title}</h2>
                 <p className={styles.subtitle}>Te respondemos en horario de atención.</p>
             </header>
 
-            <ol className={styles.messages}>
+            <ol className={styles.messages} aria-live="polite">
                 {messages.map((message) => (
                     <li key={message.id} className={message.fromCustomer ? `${styles.row} ${styles.mine}` : styles.row}>
                         <div className={styles.bubble}>
-                            <span className={styles.srOnly}>{message.fromCustomer ? "Tú: " : "Panadería: "}</span>
+                            <ScreenReaderText>{message.fromCustomer ? "Tú: " : "Panadería: "}</ScreenReaderText>
                             <p>{message.text}</p>
                             <time className={styles.time}>{message.time}</time>
                         </div>
@@ -32,9 +35,9 @@ const Chat = ({ messages, onSend }) => {
             </ol>
 
             <form className={styles.form} onSubmit={handleSubmit}>
-                <label className={styles.srOnly} htmlFor="chat-input">Escribe un mensaje</label>
+                <ScreenReaderText><label htmlFor={inputId}>Escribe un mensaje</label></ScreenReaderText>
                 <input
-                    id="chat-input"
+                    id={inputId}
                     className={styles.input}
                     placeholder="Escribe un mensaje"
                     value={text}

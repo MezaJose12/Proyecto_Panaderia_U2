@@ -29,6 +29,7 @@
   --color-border: #e7e1dd;
   --color-border-strong: #cfc7c2;
   --color-divider: #efeae6;
+  --color-step: #8c827c;           /* pasos pendientes del pedido (3:1 sobre blanco) */
 
   /* ---- Estados y avisos ---- */
   --color-danger: #991b1b;

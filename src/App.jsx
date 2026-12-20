@@ -17,57 +17,14 @@ import BottomNav from "./components/BottomNav";
 import bakery from "./data/bakery";
 import categories from "./data/categories";
 import customer from "./data/customer";
+import initialMessages from "./data/initialMessages";
 import initialNotifications from "./data/initialNotifications";
+import initialOrders from "./data/initialOrders";
+import { activeStatuses } from "./data/orderStatuses";
 import paymentOptions from "./data/paymentOptions";
 import productItems from "./data/productItems";
+import { findProductItem, getLines, getSummary, getTotal, normalize, nowTime, today } from "./orderHelpers";
 import styles from "./App.module.css";
-
-/* ---------------- Datos ---------------- */
-
-const initialOrders = [
-  {
-    id: 1021, date: "10/11/2026", time: "07:45", status: "retirado", paymentId: "transferencia", paymentConfirmed: true,
-    items: [{ productItemId: 1, quantity: 6 }, { productItemId: 3, quantity: 2 }, { productItemId: 6, quantity: 3 }, { productItemId: 17, quantity: 2 }],
-  },
-  {
-    id: 1018, date: "03/11/2026", time: "08:10", status: "retirado", paymentId: "efectivo", paymentConfirmed: true,
-    items: [{ productItemId: 2, quantity: 10 }, { productItemId: 17, quantity: 1 }],
-  },
-];
-
-const initialMessages = [
-  { id: 1, fromCustomer: true, text: "Buenos días", time: "07:02" },
-  { id: 2, fromCustomer: false, text: "Buenos días. ¿En qué le puedo ayudar?", time: "07:03" },
-  { id: 3, fromCustomer: true, text: "¿Puede realizarme un pedido de 100 panes Ambato para mañana?", time: "07:04" },
-  { id: 4, fromCustomer: false, text: "Seguro, ¿a qué hora desea retirar el pedido?", time: "07:05" },
-];
-
-const ACTIVE_STATUSES = ["recibido", "preparando", "listo"];
-
-/* ---------------- Funciones de apoyo ---------------- */
-
-const findProductItem = (id) => productItems.find((item) => item.id === id);
-
-const getTotal = (items) =>
-  items.reduce((sum, item) => sum + findProductItem(item.productItemId).price * item.quantity, 0);
-
-const getSummary = (items) => {
-  const firstTwo = items.slice(0, 2).map((item) => `${item.quantity} ${findProductItem(item.productItemId).product.name}`);
-  const rest = items.length - 2;
-  return firstTwo.join(", ") + (rest > 0 ? ` y ${rest} más` : "");
-};
-
-const getLines = (items) =>
-  items.map((item) => {
-    const productItem = findProductItem(item.productItemId);
-    return { id: productItem.id, name: productItem.product.name, quantity: item.quantity, subtotal: productItem.price * item.quantity };
-  });
-
-const normalize = (text) => text.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
-
-const pad = (n) => String(n).padStart(2, "0");
-const nowTime = () => `${pad(new Date().getHours())}:${pad(new Date().getMinutes())}`;
-const today = () => `${pad(new Date().getDate())}/${pad(new Date().getMonth() + 1)}/${new Date().getFullYear()}`;
 
 const CART_KEY = "sabor-del-valle-carrito";
 
@@ -192,8 +149,8 @@ const App = () => {
 
   /* ---- Datos derivados ---- */
 
-  const activeOrders = orders.filter((order) => ACTIVE_STATUSES.includes(order.status));
-  const pastOrders = orders.filter((order) => !ACTIVE_STATUSES.includes(order.status));
+  const activeOrders = orders.filter((order) => activeStatuses.includes(order.status));
+  const pastOrders = orders.filter((order) => !activeStatuses.includes(order.status));
   const unreadCount = notifications.filter((n) => !n.isRead).length;
   const selectedOrder = orders.find((order) => order.id === selectedOrderId);
   const selectedCategory = categories.find((category) => category.id === selectedCategoryId);
@@ -349,6 +306,7 @@ const App = () => {
             order={selectedOrder}
             lines={getLines(selectedOrder.items)}
             total={getTotal(selectedOrder.items)}
+            pickupAddress={bakery.address}
             justPlaced={screen === "enviado"}
             paymentText={screen === "enviado"
               ? (selectedOrder.paymentId === "efectivo"
@@ -372,7 +330,7 @@ const App = () => {
         )}
 
         {/* Pestaña Mensajes */}
-        {!screen && tab === "mensajes" && <Chat messages={messages} onSend={sendMessage} />}
+        {!screen && tab === "mensajes" && <Chat title={bakery.name} messages={messages} onSend={sendMessage} />}
       </main>
 
       {/* Barra "Ver pedido" mientras eliges productos */}

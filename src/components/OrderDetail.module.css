@@ -77,7 +77,7 @@
   flex-shrink: 0;
   width: var(--dot);
   height: var(--dot);
-  border: 2px solid #b8afaa;
+  border: 2px solid var(--color-step);
   border-radius: var(--radius-pill);
   background: var(--color-surface);
 }
