@@ -306,6 +306,7 @@ const App = () => {
             order={selectedOrder}
             lines={getLines(selectedOrder.items)}
             total={getTotal(selectedOrder.items)}
+            pickupAddress={bakery.address}
             justPlaced={screen === "enviado"}
             paymentText={screen === "enviado"
               ? (selectedOrder.paymentId === "efectivo"

@@ -1,21 +1,17 @@
+import { useId } from "react";
 import Button from "./Button";
 import Icon from "./Icon";
 import OrderStatus from "./OrderStatus";
+import { orderSteps, statusLabels } from "../data/orderStatuses";
 import formatPrice from "../formatPrice";
 import styles from "./OrderDetail.module.css";
-
-const STEPS = [
-    { status: "recibido", label: "Recibido" },
-    { status: "preparando", label: "En preparación" },
-    { status: "listo", label: "Listo para retirar" },
-    { status: "retirado", label: "Retirado" },
-];
 
 // Un pedido. Dos modos:
 //  - justPlaced: pantalla "¡Pedido enviado!" (recién confirmado)
 //  - normal: detalle con su avance (línea de tiempo) y acciones
-const OrderDetail = ({ order, lines, total, paymentText, justPlaced = false, onViewStatus, onBackToOrders, onCancel, onReorder }) => {
-    const current = STEPS.findIndex((step) => step.status === order.status);
+const OrderDetail = ({ order, lines, total, paymentText, pickupAddress, justPlaced = false, onViewStatus, onBackToOrders, onCancel, onReorder }) => {
+    const titleId = useId();
+    const current = orderSteps.indexOf(order.status);
     const isFinished = order.status === "retirado" || order.status === "cancelado";
 
     const summary = (
@@ -39,10 +35,10 @@ const OrderDetail = ({ order, lines, total, paymentText, justPlaced = false, onV
 
     if (justPlaced) {
         return (
-            <section className={styles.detail} aria-labelledby="confirmation-title">
+            <section className={styles.detail} aria-labelledby={titleId}>
                 <div className={styles.hero}>
                     <span className={styles.check}><Icon name="check" size={36} /></span>
-                    <h2 id="confirmation-title" className={styles.heroTitle}>¡Pedido enviado!</h2>
+                    <h2 id={titleId} className={styles.heroTitle}>¡Pedido enviado!</h2>
                     <p className={styles.heroNumber}>Pedido #{order.id}</p>
                     <p className={styles.heroText}>{paymentText}</p>
                 </div>
@@ -61,16 +57,16 @@ const OrderDetail = ({ order, lines, total, paymentText, justPlaced = false, onV
             </div>
 
             {order.status === "cancelado" ? (
-                <p className={styles.cancelled} role="alert">Este pedido fue cancelado. No se te cobró nada.</p>
+                <p className={styles.cancelled}>Este pedido fue cancelado. No se te cobró nada.</p>
             ) : (
                 <ol className={styles.timeline} aria-label="Avance del pedido">
-                    {STEPS.map((step, index) => {
+                    {orderSteps.map((step, index) => {
                         let className = styles.step;
                         if (index <= current) className += ` ${styles.done}`;
                         if (index === current) className += ` ${styles.current}`;
                         return (
-                            <li key={step.status} className={className} aria-current={index === current ? "step" : undefined}>
-                                {step.label}
+                            <li key={step} className={className} aria-current={index === current ? "step" : undefined}>
+                                {statusLabels[step]}
                             </li>
                         );
                     })}
@@ -78,7 +74,7 @@ const OrderDetail = ({ order, lines, total, paymentText, justPlaced = false, onV
             )}
 
             {order.status === "listo" && (
-                <p className={styles.ready}>Tu pedido te espera en la panadería: Calle ABC, frente a la CatBase.</p>
+                <p className={styles.ready}>Tu pedido te espera en la panadería: {pickupAddress}.</p>
             )}
 
             {summary}
