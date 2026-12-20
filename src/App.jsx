@@ -330,7 +330,7 @@ const App = () => {
         )}
 
         {/* Pestaña Mensajes */}
-        {!screen && tab === "mensajes" && <Chat messages={messages} onSend={sendMessage} />}
+        {!screen && tab === "mensajes" && <Chat title={bakery.name} messages={messages} onSend={sendMessage} />}
       </main>
 
       {/* Barra "Ver pedido" mientras eliges productos */}
