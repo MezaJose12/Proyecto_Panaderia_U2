@@ -40,6 +40,16 @@
   font-size: var(--text-md);
 }
 
+/* Redondo: los botones − y + de la cantidad */
+.round {
+  width: var(--step-size, 38px);
+  height: var(--step-size, 38px);
+  padding: 0;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-2xl);
+  line-height: 1;
+}
+
 /* ---- Variantes ---- */
 .primary {
   background: var(--color-primary);
@@ -58,6 +68,11 @@
 
 .secondary:hover:not(:disabled) {
   background: var(--color-primary-tint);
+}
+
+.plain {
+  background: var(--color-surface);
+  color: var(--color-primary);
 }
 
 .danger {
