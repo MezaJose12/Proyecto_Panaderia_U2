@@ -237,15 +237,15 @@ const App = () => {
 
   if (!userName) {
     return (
-      <div className={styles.app}>
+      <main className={styles.app}>
         <LoginForm
           initialUser={customer.email}
           onLogin={(user) => { setUserName(user); goToTab("pedidos"); }}
           onForgotPassword={() => setToast("Te enviamos un código a tu correo")}
           onRegister={() => setToast("El registro aún no está disponible")}
         />
-        {toast && <div className={styles.toast} role="status">{toast}</div>}
-      </div>
+        <div role="status">{toast && <p className={styles.toast}>{toast}</p>}</div>
+      </main>
     );
   }
 
@@ -392,7 +392,7 @@ const App = () => {
         ]}
       />
 
-      {toast && <div className={styles.toast} role="status">{toast}</div>}
+      <div role="status">{toast && <p className={styles.toast}>{toast}</p>}</div>
     </div>
   );
 };

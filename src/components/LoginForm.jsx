@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import Button from "./Button";
 import styles from "./LoginForm.module.css";
 
 const LoginForm = ({ initialUser = "", onLogin, onForgotPassword, onRegister }) => {
+    const titleId = useId();
     const [user, setUser] = useState(initialUser);
     const [password, setPassword] = useState("");
 
@@ -12,15 +13,15 @@ const LoginForm = ({ initialUser = "", onLogin, onForgotPassword, onRegister }) 
     };
 
     return (
-        <section className={styles.login} aria-labelledby="login-title">
+        <section className={styles.login} aria-labelledby={titleId}>
             <img className={styles.logo} src="./images/logo.png" alt="Logo de la panadería: oso panadero" />
-            <h1 id="login-title" className={styles.brand}>Panadería</h1>
+            <h1 id={titleId} className={styles.brand}>Panadería</h1>
             <p className={styles.tagline}>El Sabor del Valle</p>
 
             <form className={styles.form} onSubmit={handleSubmit}>
                 <label className={styles.field}>
                     Usuario o correo
-                    <input className={styles.input} value={user} onChange={(e) => setUser(e.target.value)} autoComplete="username" />
+                    <input className={styles.input} value={user} onChange={(e) => setUser(e.target.value)} autoComplete="username" required />
                 </label>
                 <label className={styles.field}>
                     Contraseña
