@@ -44,7 +44,7 @@ const PaymentForm = ({ options, selectedId, onSelect, bankAccount, itemCount, to
             )}
 
             <p className={styles.total}>
-                <span>{itemCount} productos</span>
+                <span>{itemCount} {itemCount === 1 ? "producto" : "productos"}</span>
                 <strong>{formatPrice(total)}</strong>
             </p>
             <Button type="submit" fullWidth>Confirmar pedido</Button>
