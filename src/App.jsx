@@ -13,30 +13,12 @@ import OrderDetail from "./components/OrderDetail";
 import NotificationList from "./components/NotificationList";
 import Chat from "./components/Chat";
 import BottomNav from "./components/BottomNav";
+import CartBar from "./components/CartBar";
 import productItems from "./data/productItems";
-import formatPrice from "./formatPrice";
+import bakery from "./data/bakery";
+import categories from "./data/categories";
+import paymentOptions from "./data/paymentOptions";
 import styles from "./App.module.css";
-
-/* ---------------- Datos ---------------- */
-
-const categories = [
-  { id: "pan", name: "Pan", imagePath: "./images/cat-pan.png" },
-  { id: "snacks", name: "Snacks", imagePath: "./images/cat-snacks.png" },
-  { id: "bebidas", name: "Bebidas", imagePath: "./images/cat-bebidas.png" },
-  { id: "extras", name: "Extras", imagePath: "./images/cat-extras.png" },
-];
-
-const paymentOptions = [
-  { id: "efectivo", name: "Efectivo", description: "Pagas al retirar en la panadería." },
-  { id: "transferencia", name: "Transferencia (Pichincha)", description: "La panadería confirma tu pago; no tienes que esperar." },
-];
-
-const bankAccount = {
-  bank: "Banco Pichincha",
-  type: "Cuenta de ahorros",
-  number: "[NÚMERO DE CUENTA]",
-  holder: "Panadería El Sabor del Valle",
-};
 
 const initialOrders = [
   {
@@ -87,6 +69,22 @@ const pad = (n) => String(n).padStart(2, "0");
 const nowTime = () => `${pad(new Date().getHours())}:${pad(new Date().getMinutes())}`;
 const today = () => `${pad(new Date().getDate())}/${pad(new Date().getMonth() + 1)}/${new Date().getFullYear()}`;
 
+const CART_KEY = "sabor-del-valle-carrito";
+
+// Lee el carrito guardado. Descarta lo que ya no exista en el catálogo o supere el stock.
+const readSavedCart = () => {
+  try {
+    const saved = JSON.parse(localStorage.getItem(CART_KEY)) ?? {};
+    return Object.fromEntries(
+      productItems
+        .map((item) => [item.id, Math.min(saved[item.id], item.stock)])
+        .filter(([, quantity]) => Number.isInteger(quantity) && quantity > 0),
+    );
+  } catch {
+    return {};
+  }
+};
+
 /* ---------------- App ---------------- */
 
 const App = () => {
@@ -102,7 +100,7 @@ const App = () => {
 
   // Datos que cambian
   const [stock, setStock] = useState(Object.fromEntries(productItems.map((item) => [item.id, item.stock])));
-  const [cart, setCart] = useState({}); // { productItemId: cantidad }
+  const [cart, setCart] = useState(readSavedCart); // { productItemId: cantidad }
   const [orders, setOrders] = useState(initialOrders);
   const [notifications, setNotifications] = useState(initialNotifications);
   const [messages, setMessages] = useState(initialMessages);
@@ -288,6 +286,7 @@ const App = () => {
               productCount: productItems.filter((item) => item.categoryId === category.id).length,
             }))}
             search={search}
+            resultCount={searchResults.length}
             onSearch={setSearch}
             onSelectCategory={(id) => { setSelectedCategoryId(id); setScreen("productos"); }}
           >
@@ -322,7 +321,7 @@ const App = () => {
             options={paymentOptions}
             selectedId={paymentId}
             onSelect={setPaymentId}
-            bankAccount={bankAccount}
+            bankAccount={bakery.bankAccount}
             itemCount={cartCount}
             total={cartTotal}
             onConfirm={confirmOrder}
@@ -362,14 +361,7 @@ const App = () => {
       </main>
 
       {/* Barra "Ver pedido" mientras eliges productos */}
-      {isShopping && cartCount > 0 && (
-        <div className={styles.cartBar}>
-          <button type="button" className={styles.cartButton} onClick={openCart}>
-            <span>Ver pedido · {cartCount} {cartCount === 1 ? "producto" : "productos"}</span>
-            <span>{formatPrice(cartTotal)}</span>
-          </button>
-        </div>
-      )}
+      {isShopping && <CartBar itemCount={cartCount} total={cartTotal} onOpenCart={openCart} />}
 
       <BottomNav
         activeId={screen ? "pedidos" : tab}
