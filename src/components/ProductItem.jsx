@@ -7,6 +7,9 @@ import styles from "./ProductItem.module.css";
 const ProductItem = ({ productItem, quantity, stock, onAdd, onRemove, inCart = false }) => {
     const { product, price } = productItem;
 
+    const isAdded = quantity > 0;
+    const isSoldOut = stock === 0 && !isAdded;
+
     let availability = `${stock} disponibles`;
     let availabilityClass = styles.stock;
     if (stock === 0) {
@@ -33,16 +36,27 @@ const ProductItem = ({ productItem, quantity, stock, onAdd, onRemove, inCart = f
                 )}
             </div>
 
-            {!inCart && quantity === 0 && stock > 0 && (
-                <Button variant="secondary" size="sm" onClick={onAdd}>Agregar</Button>
-            )}
-            {!inCart && quantity === 0 && stock === 0 && <span className={styles.soldOut}>Agotado</span>}
-
-            {quantity > 0 && (
-                <div className={inCart ? `${styles.stepper} ${styles.small}` : styles.stepper} role="group" aria-label={`Cantidad de ${product.name}`}>
-                    <button type="button" className={styles.minus} onClick={onRemove} aria-label={`Quitar un ${product.name}`}>−</button>
-                    <output className={styles.value}>{quantity}</output>
-                    <button type="button" className={styles.plus} onClick={onAdd} aria-label={`Agregar un ${product.name}`}>+</button>
+            {isSoldOut ? <span className={styles.soldOut}>Agotado</span> : (
+                <div
+                    className={[isAdded ? styles.stepper : "", inCart ? styles.small : ""].join(" ")}
+                    role="group"
+                    aria-label={`Cantidad de ${product.name}`}
+                >
+                    {isAdded && (
+                        <>
+                            <Button variant="plain" size="round" onClick={onRemove} aria-label={`Quitar ${product.name}`}>−</Button>
+                            <output className={styles.value}>{quantity}</output>
+                        </>
+                    )}
+                    {/* Es el mismo botón antes y después de agregar: así no se pierde el foco del teclado */}
+                    <Button
+                        variant={isAdded ? "primary" : "secondary"}
+                        size={isAdded ? "round" : "sm"}
+                        onClick={onAdd}
+                        aria-label={`Agregar ${product.name}`}
+                    >
+                        {isAdded ? "+" : "Agregar"}
+                    </Button>
                 </div>
             )}
 
