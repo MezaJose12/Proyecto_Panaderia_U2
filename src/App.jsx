@@ -291,10 +291,8 @@ const App = () => {
             onSearch={setSearch}
             onSelectCategory={(id) => { setSelectedCategoryId(id); setScreen("productos"); }}
           >
-            <ProductList title={`Resultados para "${search.trim()}"`}>
-              {searchResults.length > 0
-                ? searchResults.map((item) => renderProductItem(item))
-                : <p className={styles.emptyText}>No encontramos productos con ese nombre.</p>}
+            <ProductList title={`Resultados para "${search.trim()}"`} emptyText="No encontramos productos con ese nombre.">
+              {searchResults.map((item) => renderProductItem(item))}
             </ProductList>
           </Catalog>
         )}

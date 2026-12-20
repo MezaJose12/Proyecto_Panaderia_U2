@@ -15,7 +15,7 @@ const Cart = ({ isEmpty, total, onCheckout, onKeepShopping, children }) => {
 
     return (
         <section className={styles.cart} aria-label="Tu pedido">
-            <div className={styles.items}>{children}</div>
+            <ul className={styles.items}>{children}</ul>
             <p className={styles.total}>
                 <span>Total a pagar</span>
                 <span className={styles.amount}>{formatPrice(total)}</span>

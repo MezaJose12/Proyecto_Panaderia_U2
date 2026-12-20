@@ -21,7 +21,7 @@ const ProductItem = ({ productItem, quantity, stock, onAdd, onRemove, inCart = f
     }
 
     return (
-        <article className={styles.item}>
+        <li className={styles.item}>
             <img className={styles.image} src={product.imagePath} alt={product.name} />
 
             <div className={styles.info}>
@@ -61,7 +61,7 @@ const ProductItem = ({ productItem, quantity, stock, onAdd, onRemove, inCart = f
             )}
 
             {inCart && <strong className={styles.subtotal}>{formatPrice(price * quantity)}</strong>}
-        </article>
+        </li>
     );
 };
 
