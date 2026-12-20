@@ -12,13 +12,16 @@ import OrderItem from "./components/OrderItem";
 import OrderDetail from "./components/OrderDetail";
 import NotificationList from "./components/NotificationList";
 import Chat from "./components/Chat";
-import BottomNav from "./components/BottomNav";
 import CartBar from "./components/CartBar";
-import productItems from "./data/productItems";
+import BottomNav from "./components/BottomNav";
 import bakery from "./data/bakery";
 import categories from "./data/categories";
+import customer from "./data/customer";
 import paymentOptions from "./data/paymentOptions";
+import productItems from "./data/productItems";
 import styles from "./App.module.css";
+
+/* ---------------- Datos ---------------- */
 
 const initialOrders = [
   {
@@ -134,6 +137,20 @@ const App = () => {
   const cartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
   const cartTotal = getTotal(cartItems);
 
+  // El título de la pestaña dice cuántos productos lleva el pedido.
+  useEffect(() => {
+    document.title = cartCount > 0 ? `El Sabor del Valle · ${cartCount} en tu pedido` : bakery.name;
+  }, [cartCount]);
+
+  // El pedido sin confirmar sigue ahí al recargar la página.
+  useEffect(() => {
+    try {
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    } catch {
+      // Sin localStorage (modo privado) la app funciona igual, solo no recuerda el carrito.
+    }
+  }, [cart]);
+
   const confirmOrder = () => {
     const newOrder = {
       id: Math.max(...orders.map((order) => order.id)) + 1,
@@ -222,6 +239,7 @@ const App = () => {
     return (
       <div className={styles.app}>
         <LoginForm
+          initialUser={customer.email}
           onLogin={(user) => { setUserName(user); goToTab("pedidos"); }}
           onForgotPassword={() => setToast("Te enviamos un código a tu correo")}
           onRegister={() => setToast("El registro aún no está disponible")}
@@ -248,7 +266,7 @@ const App = () => {
 
   return (
     <div className={styles.app}>
-      <Header userName="Juan Pozo" onLogout={() => setUserName(null)} title={back?.title} onBack={back?.onBack} />
+      <Header userName={customer.name} onLogout={() => setUserName(null)} title={back?.title} onBack={back?.onBack} />
 
       <main className={styles.content}>
         {/* Pestaña Pedidos (inicio) */}

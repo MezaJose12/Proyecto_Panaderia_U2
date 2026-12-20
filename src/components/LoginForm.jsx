@@ -2,8 +2,8 @@ import { useState } from "react";
 import Button from "./Button";
 import styles from "./LoginForm.module.css";
 
-const LoginForm = ({ onLogin, onForgotPassword, onRegister }) => {
-    const [user, setUser] = useState("Juan123@gmail.com");
+const LoginForm = ({ initialUser = "", onLogin, onForgotPassword, onRegister }) => {
+    const [user, setUser] = useState(initialUser);
     const [password, setPassword] = useState("");
 
     const handleSubmit = (event) => {
